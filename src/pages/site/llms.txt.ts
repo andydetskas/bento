@@ -13,10 +13,19 @@ export const GET: APIRoute = () => {
   const url = (id: string) => links.links.find((l) => l.id === id)?.url;
   // In the home's order (lib/work-order.ts), so agents read the work the way visitors see it.
   const work = orderedWork.filter((w) => 'look' in w && w.look);
+  // Team scope up front, the way a recruiter's write-up opens: the How I lead stats in one line.
+  const lowerFirst = (s: string) => s.charAt(0).toLowerCase() + s.slice(1);
+  const atAGlance = site.leadership.stats.map((s) => `${s.value} ${lowerFirst(s.label)}`).join('; ');
+  // How I lead evidence that isn't already a case study (no href): reports, hires, the research practice.
+  const teamEvidence = site.leadership.principles.flatMap((p) => p.evidence ?? []).filter((e) => !('href' in e && e.href));
   const lines = [
     `# ${links.profile.name}`,
     '',
     `> ${site.about.body} ${site.intro.sub}`,
+    '',
+    site.about.next,
+    '',
+    `At a glance: ${atAGlance}.`,
     '',
     'Every case study states my role next to its outcome: what I did myself, what I led, and what I facilitated or shared.',
     '',
@@ -25,6 +34,7 @@ export const GET: APIRoute = () => {
     `- [About](${absUrl(sectionPath(sectionById('about')))}): who I am, my working kit and my experience.`,
     ...site.about.experience.map((x) => `  - ${x.role}, ${x.org}`),
     `- [How I lead](${absUrl(sectionPath(sectionById('leadership')))}): ${site.leadership.lede} ${site.leadership.principles.map((p) => p.title).join('; ')}.`,
+    ...teamEvidence.map((e) => `  - ${e.org}: ${e.text}`),
     '',
     '## Case studies',
     '',
