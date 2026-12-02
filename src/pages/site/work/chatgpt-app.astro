@@ -8,6 +8,9 @@
 // Rules: "built on OpenAI's Apps SDK", never "with OpenAI". No launch claim and no mention of any
 // review. No user testing is claimed (none that Andy knows of). No dates, no colleagues' names, no
 // business numbers. The product carousel and the prompts that name people stay out.
+// The page says nothing about whether the app is listed in ChatGPT or was tested (Andy, Dec 2: he
+// cut the "Where it stands" section before shipping); what he'd measure next sits under the
+// takeaways.
 // Figures are the Case Studies slide panels gpt-02, gpt-04 and gpt-05.
 import CloserLook from '../../../components/site/CloserLook.astro';
 import site from '../../../content/site.json';
@@ -92,13 +95,6 @@ const img = (name: string) => `/site/work/chatgpt-app/${name}.webp`;
     </figure>
   </section>
 
-  <section class="look-section" aria-labelledby="stands">
-    <h2 id="stands">Where it stands</h2>
-    <div class="look-text">
-      <p>This is a story about direction, not results. The app isn’t listed in ChatGPT, and as far as I know it wasn’t tested with users, so I have no usage numbers to show. Next I’d measure handoffs from a card to the site, sign-ins that start in chat, and whether people keep the stack they built.</p>
-    </div>
-  </section>
-
   <section class="look-section" aria-labelledby="learned">
     <h2 id="learned">What I learned</h2>
     <ul class="look-takeaways" role="list">
@@ -106,6 +102,9 @@ const img = (name: string) => `/site/work/chatgpt-app/${name}.webp`;
       <li>One question, one card, one next step.</li>
       <li>Ask before the account is touched.</li>
     </ul>
+    <div class="look-text">
+      <p>Next I’d measure handoffs from a card to the site, sign-ins that start in chat, and whether people keep the stack they built.</p>
+    </div>
   </section>
 
   <aside class="look-cta" aria-label="Talk it through">
