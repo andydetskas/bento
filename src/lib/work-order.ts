@@ -5,7 +5,7 @@
 // for Trust, Buying Club, and the right runs StackScore, Crushing the Basics, Surfacing Value.
 import site from '../content/site.json';
 
-export const WORK_ORDER = ['agentic-design-system', 'stackscore', 'designing-for-trust', 'crushing-the-basics', 'buying-club', 'surfacing-value'];
+export const WORK_ORDER = ['agentic-design-system', 'stackscore', 'designing-for-trust', 'crushing-the-basics', 'buying-club', 'surfacing-value', 'chatgpt-app'];
 
 /** A case study not in the list goes last, so a new one never jumps the queue unseen. */
 const rank = (id: string) => {

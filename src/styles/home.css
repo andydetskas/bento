@@ -132,6 +132,7 @@
 .wt:nth-child(4) { view-transition-name: wt-4; }
 .wt:nth-child(5) { view-transition-name: wt-5; }
 .wt:nth-child(6) { view-transition-name: wt-6; }
+.wt:nth-child(7) { view-transition-name: wt-7; }
 @container (min-width: 520px) {
   .wg {
     grid-template-columns: repeat(2, minmax(0, 1fr));

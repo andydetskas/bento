@@ -331,6 +331,31 @@
       "fit": "bleed",
       "url": "https://www.andydetskas.com/design-suppco-buying-club",
       "look": "/site/work/buying-club/"
+    },
+    {
+      "id": "chatgpt-app",
+      "title": "Designing for someone else’s chat",
+      "company": "SuppCo",
+      "accent": "suppco",
+      "tint": [
+        "verde",
+        "200"
+      ],
+      "summary": "Set the design direction for SuppCo’s app for ChatGPT: actions instead of pages, and one clear way back.",
+      "role": "Design direction (engineering built it on OpenAI’s Apps SDK)",
+      "roleShort": "Design direction",
+      "outcome": "I wrote the product down as five verbs, with one tool and one card each.",
+      "team": "Our engineering team built the app on SuppCo’s public MCP server.",
+      "builtWith": "Figma",
+      "image": {
+        "src": "/site/work/thumbs/tile-chatgpt-app.webp",
+        "width": 774,
+        "height": 484,
+        "alt": "Three ChatGPT replies, each with a SuppCo card: a vitamin D3 dose check, a stack score, and Magnesium Glycinate with its evidence grade"
+      },
+      "fit": "bleed",
+      "url": "https://www.andydetskas.com/work/chatgpt-app/",
+      "look": "/site/work/chatgpt-app/"
     }
   ],
   "kit": {

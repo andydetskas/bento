@@ -1,0 +1,120 @@
+---
+// SuppCo's app for ChatGPT (public brief). Built Dec 2 from the copy draft
+// (2027 Strategy/18 - SuppCo app for ChatGPT case study (copy draft).md) and the Figma Case Studies
+// section "SuppCo app for ChatGPT case study (draft)" (2027 Portfolio, 6024:6).
+// Sources: Master Profile §2.2 (the ChatGPT app row, reworded Dec 2). Role: design direction. Andy
+// wrote the principles, sketched the first cards and helped determine the final shipped cards; much
+// of what the cards depict is product UI designed before he joined; engineering built it.
+// Rules: "built on OpenAI's Apps SDK", never "with OpenAI". No launch claim and no mention of any
+// review. No user testing is claimed (none that Andy knows of). No dates, no colleagues' names, no
+// business numbers. The product carousel and the prompts that name people stay out.
+// Figures are the Case Studies slide panels gpt-02, gpt-04 and gpt-05.
+import CloserLook from '../../../components/site/CloserLook.astro';
+import site from '../../../content/site.json';
+import { SITE_BASE, CALL_PATH } from '../../../lib/site-sections';
+import { tokens } from '../../../lib/tokens';
+const accent = (tokens.accent as Record<string, string>).suppco;
+const work = site.work.find((w) => w.id === 'chatgpt-app')!;
+const img = (name: string) => `/site/work/chatgpt-app/${name}.webp`;
+---
+
+<CloserLook
+  title={work.title}
+  subtitle="How a supplement-trust product shows up inside ChatGPT: actions instead of pages, and one clear way back"
+  builtWith={work.builtWith}
+  company={work.company}
+  pageTitle="Designing for someone else’s chat · SuppCo · Andy Detskas"
+  description="The design direction I set for SuppCo’s app for ChatGPT, built on OpenAI’s Apps SDK: we’re one source in an answer, so the cards expose actions instead of pages."
+  accent={accent}
+  backHref={SITE_BASE}
+  backLabel="Selected work"
+>
+  <p class="panel-lede">I set the design direction for SuppCo’s app for ChatGPT, built on OpenAI’s Apps SDK, and helped decide the final cards. Inside a chat, SuppCo isn’t the destination. It’s one source in an answer.</p>
+  <dl class="look-facts">
+    <div>
+      <dt>My role</dt>
+      <dd>Design direction: the principles, the first sketches, and a say in the final cards</dd>
+    </div>
+    <div>
+      <dt>Worked with</dt>
+      <dd>Our engineering team, who built it on SuppCo’s public MCP server</dd>
+    </div>
+    <div>
+      <dt>What I shaped</dt>
+      <dd>The verb list, one card per question, and the way back into SuppCo</dd>
+    </div>
+    <div class="look-facts-wide">
+      <dt>Team</dt>
+      <dd>{work.team}</dd>
+    </div>
+  </dl>
+  <p class="outcome">In your own app you design places. In someone else’s chat you design actions.</p>
+  <figure class="look-fig">
+    <img src={img('cards')} width="1561" height="1139" alt="Three ChatGPT replies with a SuppCo card: a vitamin D3 dose of 25 mcg shown inside the suggested 25 to 100 mcg range; a stack score of 91 with Quality, Value, Dosage and Goals each rated great; and Magnesium Glycinate with an evidence grade of A" loading="eager" decoding="async" />
+    <figcaption>From my sketches: a dose check, a score for the stack you described, and a nutrient with its evidence grade.</figcaption>
+  </figure>
+
+  <section class="look-section" aria-labelledby="situation">
+    <h2 id="situation">The situation</h2>
+    <div class="look-text">
+      <p>In our own app, we owned the whole journey: sign-in, state, navigation, every screen. Inside ChatGPT, the person isn’t thinking “I’m using SuppCo.” They’re asking a question about supplements, and SuppCo is one source in the answer.</p>
+      <p>That changes what a good screen is. In your own app, a good screen helps people find their way around. In someone else’s chat, a good card answers the question in front of it and offers one next step.</p>
+    </div>
+  </section>
+
+  <section class="look-section" aria-labelledby="role">
+    <h2 id="role">My role</h2>
+    <div class="look-text">
+      <p>I set the direction: I wrote the principles, sketched the first cards, and helped decide the final ones. The cards draw on product UI that existed before I joined, and our engineering team built the app on SuppCo’s <a href="https://supp.co/developers" target="_blank" rel="noopener noreferrer">public MCP server<span class="sr-only"> (opens in a new tab)</span></a>, which other AI agents can connect to as well.</p>
+    </div>
+  </section>
+
+  <section class="look-section" aria-labelledby="verbs">
+    <h2 id="verbs">Verbs, not nouns</h2>
+    <div class="look-text">
+      <p>The cards shouldn’t rebuild our navigation: no lists to browse, no pages to click through. I wrote the product down as the few things worth asking for, before anyone drew a card: find, score, compare, learn, and add to a stack. Each verb maps to one tool the chat can call, and each card shows the result of one verb.</p>
+    </div>
+    <figure class="look-fig">
+      <img src={img('verbs')} width="1561" height="1139" alt="Two panels. Nouns, your own app: Home, Search, Product page, My Stack, laid out as a sitemap. Verbs, someone else’s chat: the question “Is 25 mcg of vitamin D3 enough?” calls one tool, which returns one card and offers one next step, Open in SuppCo" loading="lazy" decoding="async" />
+      <figcaption>A sitemap on the left, one chat turn on the right.</figcaption>
+    </figure>
+  </section>
+
+  <section class="look-section" aria-labelledby="handoff">
+    <h2 id="handoff">One next step</h2>
+    <div class="look-text">
+      <p>My first sketch handed off with a guest token: build a stack in the chat, tap “Open in SuppCo,” and the app opens with it. What shipped is simpler and safer. Signing in uses OAuth, so the chat touches your account only after you say yes, and each card links to the matching page on the website.</p>
+      <p>Even the waiting is part of the design. While a tool runs, the chat shows a short status line, and those are often the first words a person reads from you inside someone else’s product.</p>
+    </div>
+    <figure class="look-fig">
+      <img src={img('handoff')} width="1561" height="1139" alt="A ChatGPT reply with the vitamin D3 card and an Open in SuppCo link, beside three notes: the first sketch used a guest token; what shipped uses OAuth sign-in and View on SuppCo links; and the status lines read “Calculating your StackScore…” then “StackScore loaded.”" loading="lazy" decoding="async" />
+      <figcaption>The plumbing changed between the sketch and the build. The principle held: one next step, and it carries the context with it.</figcaption>
+    </figure>
+  </section>
+
+  <section class="look-section" aria-labelledby="stands">
+    <h2 id="stands">Where it stands</h2>
+    <div class="look-text">
+      <p>This is a story about direction, not results. The app isn’t listed in ChatGPT, and as far as I know it wasn’t tested with users, so I have no usage numbers to show. Next I’d measure handoffs from a card to the site, sign-ins that start in chat, and whether people keep the stack they built.</p>
+    </div>
+  </section>
+
+  <section class="look-section" aria-labelledby="learned">
+    <h2 id="learned">What I learned</h2>
+    <ul class="look-takeaways" role="list">
+      <li>Write the verb list before you draw a card.</li>
+      <li>One question, one card, one next step.</li>
+      <li>Ask before the account is touched.</li>
+    </ul>
+  </section>
+
+  <aside class="look-cta" aria-label="Talk it through">
+    <p>I can walk through the sketches and what changed in the build.</p>
+    <a class="btn" href={CALL_PATH} target="_blank" rel="noopener noreferrer">
+      {site.intro.cta.label}
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </aside>
+
+  <p class="look-back"><a href={SITE_BASE}>← All selected work</a></p>
+</CloserLook>
