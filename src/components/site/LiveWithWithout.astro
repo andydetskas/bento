@@ -1,0 +1,112 @@
+---
+// A live piece for the Agentic Design System case study (Andy, Dec 2): the same dashboard request,
+// made without and with the design system's skills, as a switch the visitor can flip. Both are the
+// original generated pages (src/content/live/), with two changes Andy asked for: the figures are
+// round sample figures (dates are week numbers), and the with-skills page's token variables are
+// flattened to their raw values. No app code and no component structure from SuppCo is here.
+// Each page renders inside its own shadow root (declarative, so no JavaScript), which keeps its
+// styles to itself: the page's `body` and `:root` rules become `:host`. Two radio buttons and
+// :has() pick which one shows, so it works by keyboard.
+import withDoc from '../../content/live/dashboard-with.html?raw';
+import withoutDoc from '../../content/live/dashboard-without.html?raw';
+
+const shadow = (doc: string) => {
+  const css = doc.match(/<style>([\s\S]*?)<\/style>/)![1].replace(/(^|[\s}])body\s*\{/g, '$1:host{').replace(/:root\s*\{/g, ':host{');
+  const body = doc.match(/<body[^>]*>([\s\S]*?)<\/body>/)![1];
+  return `<template shadowrootmode="open"><style>:host{display:block}${css}</style>${body}</template>`;
+};
+---
+
+<figure class="look-fig lw">
+  <fieldset class="lw-switch">
+    <legend class="sr-only">Show the dashboard made</legend>
+    <label><input type="radio" name="lw" value="without" checked /><span>Without the skills</span></label>
+    <label><input type="radio" name="lw" value="with" /><span>With the skills</span></label>
+  </fieldset>
+
+  <div class="lw-window">
+    <div class="lw-bar" aria-hidden="true"><i /><i /><i /></div>
+    <div class="lw-scroll" tabindex="0" role="group" aria-label="The dashboard, scrollable">
+      <div class="lw-page lw-without" set:html={shadow(withoutDoc)} />
+      <div class="lw-page lw-with" set:html={shadow(withDoc)} />
+    </div>
+  </div>
+  <figcaption>Flip the switch: the same request, made without and with the skills. These are the pages as generated, with sample figures in place of the real ones.</figcaption>
+</figure>
+
+<style>
+  .lw-switch {
+    align-self: flex-start;
+    display: inline-flex;
+    gap: 2px;
+    margin: 0;
+    padding: 3px;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: color-mix(in srgb, var(--color-text-primary) 9%, transparent);
+  }
+  .lw-switch label {
+    position: relative;
+    cursor: pointer;
+  }
+  .lw-switch input {
+    position: absolute;
+    inset: 0;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+  }
+  .lw-switch span {
+    display: inline-flex;
+    align-items: center;
+    min-height: 40px;
+    padding: 0 var(--space-4);
+    border-radius: var(--radius-pill);
+    font-size: var(--step--1);
+    font-weight: var(--weight-medium);
+    color: var(--color-text-secondary);
+  }
+  .lw-switch input:checked + span {
+    background: var(--color-card);
+    color: var(--color-text-primary);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 0.12);
+  }
+  .lw-switch input:focus-visible + span {
+    outline: 2px solid var(--color-text-primary);
+    outline-offset: 2px;
+  }
+
+  /* A plain browser window around the page, like the closing figures. */
+  .lw-window {
+    overflow: hidden;
+    border-radius: var(--space-3);
+    background: #fff;
+    box-shadow: 0 0 0 1px rgb(20 20 30 / 0.1);
+  }
+  .lw-bar {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    height: 32px;
+    padding: 0 14px;
+    background: #ececec;
+  }
+  .lw-bar i {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #c4c4c4;
+  }
+  .lw-scroll {
+    max-height: min(640px, 80svh);
+    overflow: auto;
+    overscroll-behavior: contain;
+  }
+  .lw-with,
+  .lw:has(input[value='with']:checked) .lw-without {
+    display: none;
+  }
+  .lw:has(input[value='with']:checked) .lw-with {
+    display: block;
+  }
+</style>

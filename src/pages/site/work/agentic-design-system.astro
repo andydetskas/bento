@@ -5,9 +5,10 @@
 // draft (2026 Portfolio/framer/drafts/agentic-design-system-article.md). Still off the page: a
 // colleague's name (masked on the service-layer slide), dates (masked on the parity and skills slides),
 // the skill-eval figures (call-only in Master Profile §2.2), and slide 08 (internal docs and partner
-// screens). The with-and-without dashboard shows dummy numbers (Andy, Nov 9), so it isn't blurred;
-// its "Week of" labels carry no years. The design team was two: Andy and the product designer he managed (§2.2). No dates.
+// screens). The with-and-without dashboards are live (LiveWithWithout.astro, Dec 2): the generated
+// pages themselves, with sample figures and week numbers in place of the real ones. The design team was two: Andy and the product designer he managed (§2.2). No dates.
 import CloserLook from '../../../components/site/CloserLook.astro';
+import LiveWithWithout from '../../../components/site/LiveWithWithout.astro';
 import site from '../../../content/site.json';
 import { SITE_BASE, CALL_PATH } from '../../../lib/site-sections';
 import { tokens } from '../../../lib/tokens';
@@ -122,10 +123,7 @@ const img = (name: string) => `/site/work/agentic-design-system/${name}.webp`;
         <p class="look-num" aria-hidden="true">04</p>
         <h3>Let it compound</h3>
         <p>Once the system lived where design-shaped work actually happens, the results compounded. Non-designers started producing on-system work, from town hall decks to dashboards and marketing pieces, with just the skills. A colleague in marketing built the weekly community report with the skills and presented it at the company town hall. In all, people outside design made 10 to 15 on-system reports, decks and images. Prototyping skills built on the repo produced repeatable, shippable prototypes with shareable links, and prompt-based workflows let us move in every direction: code to Figma, Figma to code, and on to decks and docs.</p>
-        <figure class="look-fig">
-          <img src={img('with-and-without')} width="1561" height="1139" alt="The same dashboard request made without and with the Capsule skills: a plain gray order dashboard, then an on-brand Buying Club weekly review with colored KPI cards, its numbers blurred" loading="lazy" decoding="async" />
-          <figcaption>The same request, without and with the skills (numbers blurred).</figcaption>
-        </figure>
+        <LiveWithWithout />
         <p>It held up in one pass, too. From a single prompt, I generated 14 on-system screens for a new account-linking flow, error and edge states included.</p>
         <figure class="look-fig">
           <img src={img('one-pass')} width="1561" height="1139" alt="Seven phone screens from an account-linking flow, all in the Capsule style: a timed-out session, a benefit activating, two success states, an already-connected conflict, an app store fallback and a connection error" loading="lazy" decoding="async" />
