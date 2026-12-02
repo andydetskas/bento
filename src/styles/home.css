@@ -93,6 +93,12 @@
   }
 }
 
+/* On a screen taller than the work, the page doesn't stretch to the window: the footer follows
+   the work one card gap below (Andy, Dec 2), not at the bottom of a stretched page. */
+.site.work-first:not(.has-open) {
+  min-height: 0;
+}
+
 /* ── The tiles ── */
 /* Masonry (Jessica Gracia): two columns of tall and half-height tiles. A tall tile is as tall as
    the hero beside it, and two half tiles with the gap between them make one tall one. Which tiles
@@ -546,9 +552,19 @@ html.from-site.is-landing :is(.work-grid, .wt) {
     grid-template-columns: 0px repeat(2, minmax(0, 1fr));
   }
 }
+/* The footer bar follows the card: full width once the hero's column has closed (Andy, Dec 2). */
+@media (min-width: 760px) {
+  .site.can-full + .site-foot {
+    transition: padding-left 700ms var(--motion-ease-settle);
+  }
+  .site.can-full.is-full + .site-foot {
+    padding-left: var(--gutter);
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .site.can-full,
-  .site.can-full > .area-hero {
+  .site.can-full > .area-hero,
+  .site.can-full + .site-foot {
     transition: none;
   }
 }

@@ -62,8 +62,12 @@ const img = (name: string) => `/site/work/agentic-design-system/${name}.webp`;
       <div class="look-text">
         <p>So the question changed. Not “how do we get people to follow the docs?” but “how do we make the right decision the easiest one to make, for people and for agents?” We didn’t have a documentation problem. We had a distribution problem.</p>
       </div>
-      <figure class="look-fig">
-        <img src={img('which-gray')} width="1561" height="1139" alt="Which gray is the gray? Two swatches: gray-lightest, F6F6F6, and seasalt, F9F9F5" loading="lazy" decoding="async" />
+      <figure class="look-fig look-swatches">
+        <ul role="list">
+          <li><span class="sw" style="--sw:#F6F6F6" aria-hidden="true"></span><strong>gray-lightest</strong><span class="sw-hex">F6F6F6</span></li>
+          <li><span class="sw" style="--sw:#F9F9F5" aria-hidden="true"></span><strong>seasalt</strong><span class="sw-hex">F9F9F5</span></li>
+        </ul>
+        <figcaption>Which gray is <em>the</em> gray?</figcaption>
       </figure>
     </div>
   </section>

@@ -1248,6 +1248,55 @@ a.chip:focus-visible {
   color: var(--color-text-muted);
   text-wrap: pretty;
 }
+/* Two swatches drawn in the page (Andy, Dec 2: the slide's text was too small to read at this
+   size). It pictures a light-mode library, so the card and swatch colors don't follow the theme. */
+.look-swatches {
+  gap: var(--space-5);
+  padding: var(--space-6);
+  border-radius: var(--space-3);
+  background: #0b7494; /* the slides' blue */
+}
+.look-swatches ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 150px), 1fr));
+  gap: var(--space-4);
+}
+.look-swatches li {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  padding: var(--space-3);
+  border-radius: var(--space-3);
+  background: #fff;
+  color: #1a1a1a;
+}
+.look-swatches .sw {
+  aspect-ratio: 4 / 3;
+  margin-bottom: var(--space-2);
+  border-radius: var(--space-2);
+  background: var(--sw);
+}
+.look-swatches strong {
+  font-size: var(--step-1);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-title);
+  line-height: 1.2;
+}
+.look-swatches .sw-hex {
+  font-family: var(--font-mono);
+  font-size: var(--step--1);
+  font-weight: var(--weight-mono);
+  color: #6b6b6b;
+}
+.look-swatches figcaption {
+  font-size: var(--step-0);
+  font-weight: var(--weight-medium);
+  color: #fff;
+  text-align: center;
+}
 .look-steps {
   list-style: none;
   margin: 0;
