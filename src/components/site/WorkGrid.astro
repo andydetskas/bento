@@ -1,5 +1,4 @@
 ---
-import { shipped } from '../../lib/shipped';
 // Selected work, as the home page's lead (Andy, Nov 16): big tiles in the right two columns, after
 // Lucas Luz (luzcas.com: the left column keeps the hero) and Jessica Gracia (jessicagracia.com:
 // masonry). Each tile links to its closer look. Styles in styles/home.css.
@@ -13,8 +12,6 @@ import { orderedWork } from '../../lib/work-order';
 import LogoTicker from './LogoTicker.astro';
 import site from '../../content/site.json';
 
-// Lately: the Recently Shipped projects, each chip to its page (Andy, Dec 2).
-const lately = shipped.map((p) => ({ label: p.title, url: p.path, external: false }));
 
 /** The tall tiles (as tall as the hero); the rest are half height. Andy: Designing for Trust's
  *  Privacy Controls "looks very good" tall; StackScore "should definitely be" tall. */
@@ -128,23 +125,6 @@ const items = ordered.map((w, i) => {
     }
   </ul>
 
-  {/* Lately (Andy, Nov 23): three or four shipped things, no years and no contribution grid
-      (market scan §5). A label and name chips in the Earlier work row's style, right above it, so
-      the work closes on Lately, then Earlier work. Kept off the hero and out of the masonry, so
-      neither changes shape. */}
-  <section class="lately-pair" aria-labelledby="lately-pair-title">
-    <h2 class="lately-label" id="lately-pair-title">Lately</h2>
-    <ul class="chips" role="list">
-      {lately.map((l) => (
-        <li>
-          <a class="chip" href={l.url} target={l.external ? '_blank' : undefined} rel={l.external ? 'noopener noreferrer' : undefined}>
-            {l.label}
-            {l.external && <span class="sr-only"> (opens in a new tab)</span>}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </section>
   <LogoTicker />
 </section>
 

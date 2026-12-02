@@ -10,6 +10,7 @@ import '../../styles/home.css';
 import Base from '../../layouts/Base.astro';
 import Icon from '../Icon.astro';
 import Pill from '../Pill.astro';
+import ContributionGraph from './ContributionGraph.astro';
 import DisplaySettings from './DisplaySettings.astro';
 import ShapeField from '../ShapeField.astro';
 import SectionCard from './SectionCard.astro';
@@ -55,7 +56,6 @@ const arrow = 'M7 17 17 7M9 7h8v8';
 // h2 there (no skipped level). Closed, the card title is an h2 and they stay h3.
 const sub = (id: Section['id']) => (open === id ? 'h2' : 'h3');
 const HLead = sub('leadership');
-const HTech = sub('techniques');
 const HAbout = sub('about');
 const HShipped = sub('shipped');
 
@@ -67,8 +67,6 @@ const pageNode = (() => {
   switch (open) {
     case 'about':
       return { '@type': 'ProfilePage', ...base, mainEntity: { '@id': PERSON_ID } };
-    case 'techniques':
-      return { '@type': 'CollectionPage', ...base, about: { '@id': PERSON_ID }, mainEntity: itemList(techniques.posts.filter((p) => !('draft' in p && p.draft)).map((p) => ({ name: p.title, path: p.url, description: p.note }))) };
     case 'shipped':
       return { '@type': 'CollectionPage', ...base, about: { '@id': PERSON_ID }, mainEntity: itemList(shippedItems.map((p) => ({ name: p.title, path: p.path, description: p.subtitle }))) };
     case 'leadership':
@@ -163,49 +161,28 @@ const schema = graph(person(), website(), pageNode, ...(current ? [breadcrumbs([
             </section>
           ))}
         </div>
+        {/* Techniques (Andy, Dec 2): the section is retired; its two leadership methods close this panel. */}
+        <section class="lead-techniques" id="lead-techniques" aria-labelledby="lead-techniques-title">
+          <HLead class="group-title" id="lead-techniques-title">Techniques</HLead>
+          <p class="box-body">{techniques.lede}</p>
+          <div class="tiles">
+            {techniques.posts.map((p) => (
+              <article class="tile">
+                <div class="post-art">
+                  <img src={p.image} width="800" height="448" alt="" loading="lazy" decoding="async" />
+                </div>
+                <p class="tile-title">
+                  <a href={p.url}>{p.title}</a>
+                </p>
+                <p class="box-body">{p.note}</p>
+              </article>
+            ))}
+          </div>
+        </section>
       </Fragment>
     </SectionCard>
 
-    <SectionCard id="techniques" eyebrow={techniques.eyebrow} title={techniques.title} accent={accent.techniques} pill="Read the techniques" index={2} {...card('techniques')}>
-      <Fragment slot="summary">
-        <p class="box-body">{techniques.lede}</p>
-        {/* Each technique links to its article on this site; hovering one hints what it's about. */}
-        <ul class="post-list" role="list">
-          {techniques.posts.map((p) => (
-            <li>
-              <a href={p.url} data-pill={p.note} data-accent={accent.techniques}>
-                <Icon name={p.icon} />
-                <span class="post-title">{p.title}</span>
-                <svg class="post-go" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d={arrow} />
-                </svg>
-              </a>
-            </li>
-          ))}
-        </ul>
-      </Fragment>
-      <Fragment slot="panel">
-        <p class="panel-lede">{techniques.lede}</p>
-        <div class="tiles">
-          {techniques.posts.map((p) => (
-            <article class="tile">
-              <div class="post-art">
-                <img src={p.image} width="800" height="448" alt="" loading="lazy" decoding="async" />
-              </div>
-              {'draft' in p && p.draft && <p class="eyebrow">Draft</p>}
-              <HTech class="tile-title">
-                <a href={p.url} data-pill="Read the technique">
-                  {p.title}
-                </a>
-              </HTech>
-              <p class="box-body">{p.note}</p>
-            </article>
-          ))}
-        </div>
-      </Fragment>
-    </SectionCard>
-
-    <SectionCard id="about" eyebrow={about.eyebrow} title={about.title} accent={accent.about} pill="More about me" index={3} {...card('about')}>
+    <SectionCard id="about" eyebrow={about.eyebrow} title={about.title} accent={accent.about} pill="More about me" index={2} {...card('about')}>
       <Fragment slot="summary">
         <img class="about-photo" src={about.photo.src} width={about.photo.width} height={about.photo.height} alt={about.photo.alt} loading="eager" decoding="async" fetchpriority="low" />
         <p class="box-body">{about.body}</p>
@@ -265,12 +242,13 @@ const schema = graph(person(), website(), pageNode, ...(current ? [breadcrumbs([
     </SectionCard>
 
     {/* Recently shipped (Andy, Dec 2): things built lately, laid out like Techniques. */}
-    <SectionCard id="shipped" eyebrow={shipped.eyebrow} title={shipped.title} accent={accent.shipped} pill="See what shipped" index={4} {...card('shipped')}>
+    <SectionCard id="shipped" eyebrow={shipped.eyebrow} title={shipped.title} accent={accent.shipped} pill="See what shipped" index={3} {...card('shipped')}>
       <Fragment slot="summary">
         <p class="box-body">{shipped.lede}</p>
       </Fragment>
       <Fragment slot="panel">
         <p class="panel-lede">{shipped.lede}</p>
+        <ContributionGraph />
         <div class="tiles">
           {shippedItems.map((p) => (
             <article class="tile">

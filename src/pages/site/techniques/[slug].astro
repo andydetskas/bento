@@ -1,6 +1,7 @@
 ---
-// A Techniques article (/site/techniques/<slug>/), in the closer-look shell: the hero on the left,
-// the article as an open card that morphs out of the Techniques card. The articles are Markdown in
+// A technique article (/site/techniques/<slug>/), in the closer-look shell: the hero on the left,
+// the article as an open card that morphs out of the Leadership card (Techniques is no longer a
+// section of its own, Dec 2; the two articles left are listed at the foot of Leadership). The articles are Markdown in
 // src/content/techniques/ (ported from the Framer CMS, Nov 9): front matter for the short title, the
 // original long title as the subtitle, the description, the panel icon and the hero image; the body
 // is the article as published, with the images moved onto this site. No dates (Andy's rule for
@@ -34,20 +35,21 @@ export function getStaticPaths() {
 
 const { article } = Astro.props as { article: MarkdownInstance<Frontmatter> };
 const { frontmatter: fm, Content } = article;
-const accent = (tokens.accent as Record<string, string>).techniques;
+const accent = (tokens.accent as Record<string, string>).leadership;
+const back = `${SITE_BASE}leadership/#lead-techniques`;
 ---
 
 <CloserLook
   title={fm.title}
   subtitle={fm.subtitle}
   builtWith={fm.builtWith}
-  eyebrow={fm.draft ? 'Techniques · Draft' : 'Techniques'}
-  transition="box-techniques"
-  pageTitle={`${fm.title} · Techniques · Andy Detskas`}
+  eyebrow={fm.draft ? 'Leadership · Technique · Draft' : 'Leadership · Technique'}
+  transition="box-leadership"
+  pageTitle={`${fm.title} · Leadership · Andy Detskas`}
   description={fm.description}
   accent={accent}
-  backHref={`${SITE_BASE}techniques/`}
-  backLabel="Techniques"
+  backHref={back}
+  backLabel="Leadership"
   markdown={`${SITE_BASE}techniques/${Astro.params.slug}.md`}
 >
   {/* A draft may not have its title card yet. */}
@@ -69,5 +71,5 @@ const accent = (tokens.accent as Record<string, string>).techniques;
     </a>
   </aside>
 
-  <p class="look-back"><a href={`${SITE_BASE}techniques/`}>← All techniques</a></p>
+  <p class="look-back"><a href={back}>← Back to Leadership</a></p>
 </CloserLook>

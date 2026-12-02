@@ -935,6 +935,22 @@ html[data-contrast='high'] .about-text a {
   color: var(--color-text-muted);
 }
 
+/* ── Techniques, closing the Leadership panel (Andy, Dec 2) ────────── */
+.lead-techniques {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-5);
+  padding-top: var(--space-8);
+  border-top: 1px solid var(--color-line);
+  scroll-margin-top: calc(var(--gutter) + 56px);
+}
+.lead-techniques .group-title {
+  margin: 0;
+  font-size: var(--step-2);
+  font-weight: var(--weight-medium);
+  letter-spacing: var(--tracking-title);
+}
+
 /* ── The teams, in photos (Leadership panel) ────────── */
 /* Phones: the lead photo full width, then a 2×2. Wider panels: the lead photo spans two columns
    and two rows of a four-column grid. */

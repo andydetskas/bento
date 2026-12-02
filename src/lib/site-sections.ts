@@ -20,11 +20,11 @@ export const CALL_PATH = `${SITE_BASE}call/`;
 export const absUrl = (path: string) => new URL(path, SITE_ORIGIN).href;
 export const SITE_TITLE = 'Andy Detskas · Product Design';
 export const SITE_DESCRIPTION =
-  'Hands-on design leadership for products people have to trust. Case studies, leadership, techniques and how to reach me.';
+  'Hands-on design leadership for products people have to trust. Case studies, leadership, recent builds and how to reach me.';
 
 export interface Section {
   /** Card id: element ids, CSS grid areas and the legacy #hash. */
-  id: 'portfolio' | 'leadership' | 'techniques' | 'about' | 'shipped';
+  id: 'portfolio' | 'leadership' | 'about' | 'shipped';
   slug: string;
   /** Page title while the section is open. */
   title: string;
@@ -34,7 +34,6 @@ export interface Section {
 export const sections: Section[] = [
   { id: 'portfolio', slug: 'work', title: `Selected work · Andy Detskas`, description: site.portfolio.lede },
   { id: 'leadership', slug: 'leadership', title: `How I lead · Andy Detskas`, description: site.leadership.lede },
-  { id: 'techniques', slug: 'techniques', title: `Techniques · Andy Detskas`, description: site.techniques.lede },
   { id: 'about', slug: 'about', title: `About · Andy Detskas`, description: site.about.body },
   { id: 'shipped', slug: 'recently-shipped', title: `Recently Shipped · Andy Detskas`, description: site.shipped.lede },
 ];

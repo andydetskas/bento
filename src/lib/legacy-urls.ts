@@ -28,19 +28,24 @@ export const legacyRedirects: Record<string, string> = {
 
   // Techniques retired on Framer (its own redirects, kept)
   'techniques/the-group-critique': 'techniques/the-design-dojo/',
-  'techniques/the-designed-alliance': 'techniques/',
+  'techniques/the-designed-alliance': 'leadership/#lead-techniques',
+  // Techniques retired as a section (Andy, Dec 2): Integrity Compass and Design Dojo stay at their
+  // URLs and are listed at the foot of Leadership; the other two articles are gone.
+  techniques: 'leadership/#lead-techniques',
+  'techniques/vibeframing': 'leadership/#lead-techniques',
+  'techniques/making-haptics-happen': 'leadership/#lead-techniques',
   // Moved to Recently Shipped (Andy, Dec 2)
   'techniques/glyph-lab': 'recently-shipped/glyph-lab/',
   'techniques/display-settings': 'recently-shipped/display-settings/',
   // Pulled from this site (Andy, Nov 18)
-  'techniques/one-record': 'techniques/',
+  'techniques/one-record': 'leadership/#lead-techniques',
   // Older posts, drafted on Framer Nov 7 (they 404 there now; old links land on Techniques instead)
-  'techniques/expanding-your-range-a-designer-s-secret-weapon': 'techniques/',
-  'techniques/navigating-ambiguity-when-in-person-collaboration-is-key-in-product-design': 'techniques/',
-  'techniques/my-journey-as-a-product-designer': 'techniques/',
-  'techniques/design-feedback-anti-patterns-and-how-to-engage-them': 'techniques/',
-  'techniques/its-not-about-design-inclusion-its-about-quality': 'techniques/',
-  'techniques/exploring-the-principles-of-organizational-trust-with-sixty-product-leaders': 'techniques/',
-  'techniques/moving-from-a-design-ic-to-design-manager': 'techniques/',
-  'techniques/avoiding-leading-questions-in-user-interviews': 'techniques/',
+  'techniques/expanding-your-range-a-designer-s-secret-weapon': 'leadership/#lead-techniques',
+  'techniques/navigating-ambiguity-when-in-person-collaboration-is-key-in-product-design': 'leadership/#lead-techniques',
+  'techniques/my-journey-as-a-product-designer': 'leadership/#lead-techniques',
+  'techniques/design-feedback-anti-patterns-and-how-to-engage-them': 'leadership/#lead-techniques',
+  'techniques/its-not-about-design-inclusion-its-about-quality': 'leadership/#lead-techniques',
+  'techniques/exploring-the-principles-of-organizational-trust-with-sixty-product-leaders': 'leadership/#lead-techniques',
+  'techniques/moving-from-a-design-ic-to-design-manager': 'leadership/#lead-techniques',
+  'techniques/avoiding-leading-questions-in-user-interviews': 'leadership/#lead-techniques',
 };

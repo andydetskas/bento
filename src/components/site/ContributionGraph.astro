@@ -1,0 +1,114 @@
+---
+// The GitHub contribution calendar at the top of Recently Shipped (Andy, Dec 2): a year of days,
+// one column per week, drawn here in the section's color from GitHub's public data
+// (lib/contributions.ts). Month names only, no years. The grid is a picture with a text summary;
+// the count and the link to the profile are real text under it.
+import { GITHUB_PROFILE, loadContributions } from '../../lib/contributions';
+
+const { total, days } = await loadContributions();
+const utc = (d: string) => new Date(`${d}T00:00:00Z`);
+// GitHub's weeks start on Sunday: pad the first column down to the first day's weekday.
+const lead = utc(days[0][0]).getUTCDay();
+const cells = [...Array.from({ length: lead }, () => null), ...days];
+const weeks = Math.ceil(cells.length / 7);
+// A month's name sits over the first week that starts in it.
+const fmt = new Intl.DateTimeFormat('en', { month: 'short', timeZone: 'UTC' });
+const months: { col: number; label: string }[] = [];
+for (let w = 0; w < weeks; w++) {
+  const first = cells[w * 7] ?? cells.slice(w * 7, w * 7 + 7).find(Boolean);
+  if (!first) continue;
+  const label = fmt.format(utc(first[0]));
+  if (months.at(-1)?.label !== label && (months.length === 0 || w - months.at(-1)!.col > 2)) months.push({ col: w + 1, label });
+}
+const active = days.filter(([, level]) => level > 0).length;
+---
+
+<figure class="contrib" style={`--weeks:${weeks}`}>
+  <div class="contrib-scroll">
+    <div class="contrib-months" aria-hidden="true">
+      {months.map((m) => <span style={`grid-column:${m.col}`}>{m.label}</span>)}
+    </div>
+    <div class="contrib-grid" role="img" aria-label={`GitHub contribution calendar: ${total.toLocaleString('en')} contributions in the last year, on ${active} days.`}>
+      {cells.map((c) => (c ? <i data-level={c[1]} /> : <i class="is-empty" />))}
+    </div>
+  </div>
+  <figcaption>
+    <span><strong>{total.toLocaleString('en')}</strong> contributions on GitHub in the last year</span>
+    <a href={GITHUB_PROFILE} target="_blank" rel="noopener noreferrer">
+      See my GitHub<span aria-hidden="true"> ↗</span><span class="sr-only"> (opens in a new tab)</span>
+    </a>
+  </figcaption>
+</figure>
+
+<style>
+  .contrib {
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-3);
+    padding: var(--space-5);
+    border-radius: var(--space-3);
+    background: var(--color-page);
+  }
+  /* The grid keeps a readable cell size; on a narrow screen it scrolls sideways inside its box,
+     starting at the most recent weeks. */
+  .contrib-scroll {
+    overflow-x: auto;
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-1);
+    direction: rtl;
+  }
+  .contrib-months,
+  .contrib-grid {
+    direction: ltr;
+    display: grid;
+    gap: 3px;
+    min-width: calc(var(--weeks) * 13px);
+  }
+  .contrib-months {
+    grid-template-columns: repeat(var(--weeks), minmax(0, 1fr));
+    font-family: var(--font-mono);
+    font-size: 11px;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--color-text-muted);
+  }
+  .contrib-months span {
+    white-space: nowrap;
+  }
+  .contrib-grid {
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+  }
+  .contrib-grid i {
+    aspect-ratio: 1;
+    border-radius: 2px;
+    background: color-mix(in srgb, var(--color-text-primary) 8%, transparent);
+  }
+  .contrib-grid i.is-empty {
+    background: none;
+  }
+  .contrib-grid i[data-level='1'] { background: color-mix(in srgb, var(--accent-shipped) 35%, var(--color-page)); }
+  .contrib-grid i[data-level='2'] { background: color-mix(in srgb, var(--accent-shipped) 55%, var(--color-page)); }
+  .contrib-grid i[data-level='3'] { background: color-mix(in srgb, var(--accent-shipped) 78%, var(--color-page)); }
+  .contrib-grid i[data-level='4'] { background: var(--accent-shipped); }
+  .contrib figcaption {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-1) var(--space-4);
+    font-size: var(--step--1);
+    color: var(--color-text-secondary);
+  }
+  .contrib figcaption strong {
+    color: var(--color-text-primary);
+    font-weight: var(--weight-medium);
+  }
+  .contrib figcaption a {
+    color: var(--color-text-primary);
+    text-underline-offset: 3px;
+  }
+</style>

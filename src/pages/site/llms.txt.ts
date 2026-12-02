@@ -58,7 +58,6 @@ export const GET: APIRoute = () => {
     '## Optional',
     '',
     `- [Selected work](${absUrl(SITE_BASE)}): all case studies in one place (the home page)`,
-    `- [Techniques](${absUrl(sectionPath(sectionById('techniques')))}): all articles in one place`,
     `- [Recently Shipped](${absUrl(sectionPath(sectionById('shipped')))}): things I designed and built in code lately`,
     `- [Colophon](${absUrl(`${SITE_BASE}colophon/`)}): how this site is designed, built and checked`,
     '',

@@ -1,27 +1,27 @@
 ---
-// The hero as the site's menu (Andy, Nov 16): Selected work, Techniques, Leadership and About are
-// rows in the hero card, and the right side is a stage. On the home a row swaps the work for that
-// section in place (SitePage's takeover, so each has its own URL and Back returns to the work)
-// while the hero holds still; on other pages the rows are plain links. Recently shipped is the
-// last row (Andy, Dec 2); Display settings moved to the foot of the hero card (DisplayOpen.astro). Rows have no pills and no scene tint; hovering one fills its arrow (Andy, Nov 17).
-// ("Lab" for Techniques was tried and parked: it would mean new URLs, /lab/ for /techniques/.)
+// The hero as the site's menu (Andy, Nov 16; order and sections Dec 2): Selected Work, Leadership,
+// Recently Shipped and About are rows in the hero card, and the right side is a stage. On the home
+// a row swaps the work for that section in place (SitePage's takeover, so each has its own URL and
+// Back returns to the work) while the hero holds still; on other pages the rows are plain links.
+// Techniques is retired as a section: its two remaining articles sit at the foot of Leadership.
+// Display settings is at the foot of the hero card (DisplayOpen.astro). Rows have no pills and no
+// scene tint; hovering one fills its arrow (Andy, Nov 17).
 import { tokens } from '../../lib/tokens';
 import { SITE_BASE } from '../../lib/site-sections';
 
 interface Props {
   /** The row for the page the visitor is on: work (the home and the case studies), a section, or
    *  none (the colophon, the 404). */
-  current?: 'work' | 'techniques' | 'leadership' | 'about' | 'shipped' | null;
+  current?: 'work' | 'leadership' | 'about' | 'shipped' | null;
 }
 const { current = 'work' } = Astro.props;
 const base = SITE_BASE;
 const accent = tokens.accent as Record<string, string>;
 const items = [
-  { id: 'work', label: 'Selected work', href: base, accent: accent.portfolio },
-  { id: 'techniques', label: 'Techniques', href: `${base}techniques/`, accent: accent.techniques },
+  { id: 'work', label: 'Selected Work', href: base, accent: accent.portfolio },
   { id: 'leadership', label: 'Leadership', href: `${base}leadership/`, accent: accent.leadership },
-  { id: 'about', label: 'About', href: `${base}about/`, accent: accent.about },
   { id: 'shipped', label: 'Recently Shipped', href: `${base}recently-shipped/`, accent: accent.shipped },
+  { id: 'about', label: 'About', href: `${base}about/`, accent: accent.about },
 ];
 ---
 

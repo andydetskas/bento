@@ -388,20 +388,6 @@
         "url": "/site/techniques/the-design-dojo/",
         "icon": "design-dojo",
         "image": "/site/techniques/design-dojo.webp"
-      },
-      {
-        "title": "Vibeframing",
-        "note": "Speeding up product definition and prototyping",
-        "url": "/site/techniques/vibeframing/",
-        "icon": "vibeframing",
-        "image": "/site/techniques/vibeframing.webp"
-      },
-      {
-        "title": "Haptic patterns",
-        "note": "Quick ways and custom ways to design with haptics",
-        "url": "/site/techniques/making-haptics-happen/",
-        "icon": "haptics",
-        "image": "/site/techniques/haptics.webp"
       }
     ],
     "eyebrow": "Techniques",
