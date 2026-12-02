@@ -1,0 +1,140 @@
+---
+// The walkthrough at the top of a case study: Andy, in his own voice, over the work
+// (market scan Nov 17, item 3; Asana "Record two 60-90 second walkthroughs").
+// It sits above the lede, with a still from the recording as its poster. Nothing plays on its own or downloads before a click
+// (preload="none"); captions come from the transcript and are on by default.
+// Without JavaScript it's a plain <video> with native controls.
+interface Props {
+  /** Folder under public/: holds walkthrough.mp4, walkthrough.vtt and walkthrough-poster.webp. */
+  base: string;
+  /** Length as shown, e.g. "1:25". */
+  duration: string;
+  /** Length for screen readers, e.g. "1 minute 25 seconds". */
+  durationLong: string;
+  /** What the case is, for the video's accessible name. */
+  title: string;
+  /** Poster panel color, so the frame matches the poster's edges while it loads. */
+  panel: string;
+  /** The recording's pixel size; sets the frame's aspect ratio so there are no bars. Default 1920×1080. */
+  width?: number;
+  height?: number;
+}
+const { base, duration, durationLong, title, panel, width = 1920, height = 1080 } = Astro.props;
+---
+<figure class="look-fig look-walk" id="walkthrough" data-walk>
+  <div class="look-walk-frame" style={`--walk-panel:${panel};--walk-ratio:${width} / ${height}`}>
+    <video
+      controls
+      preload="none"
+      playsinline
+      poster={`${base}/walkthrough-poster.webp`}
+      width={width}
+      height={height}
+      aria-label={`${title}: a walkthrough in my own words, ${durationLong}`}
+    >
+      <source src={`${base}/walkthrough.mp4`} type="video/mp4" />
+      <track kind="captions" src={`${base}/walkthrough.vtt`} srclang="en" label="English" default />
+    </video>
+    <button class="look-walk-play" type="button" hidden aria-label={`Play the walkthrough, ${durationLong}, with captions`}>
+      <span class="look-walk-icon" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor" /></svg>
+      </span>
+      <span class="look-walk-pill">Walkthrough · {duration}</span>
+    </button>
+  </div>
+  <figcaption>In my own words, over the work. Captions on.</figcaption>
+</figure>
+
+<style>
+  .look-walk-frame {
+    position: relative;
+    aspect-ratio: var(--walk-ratio, 16 / 9);
+    border-radius: var(--space-3);
+    overflow: hidden;
+    background: var(--walk-panel);
+  }
+  .look-walk-frame video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--walk-panel);
+  }
+  .look-walk-play {
+    position: absolute;
+    inset: 0;
+    display: grid;
+    place-items: center;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: #fff;
+    cursor: pointer;
+  }
+  .look-walk-play[hidden] {
+    display: none;
+  }
+  .look-walk-icon {
+    display: grid;
+    place-items: center;
+    width: clamp(56px, 9vw, 84px);
+    aspect-ratio: 1;
+    border-radius: 50%;
+    background: rgb(17 17 17 / 0.78);
+    box-shadow: 0 0 0 2px rgb(255 255 255 / 0.9);
+    transition: scale 200ms var(--motion-ease-standard, ease);
+  }
+  .look-walk-icon svg {
+    width: 46%;
+    margin-inline-start: 8%;
+  }
+  .look-walk-pill {
+    position: absolute;
+    inset-inline-start: var(--space-3);
+    inset-block-start: var(--space-3);
+    padding: 6px 12px;
+    border-radius: 999px;
+    background: rgb(17 17 17 / 0.78);
+    font-family: var(--font-mono);
+    font-size: calc(12px * var(--text-scale, 1));
+    font-weight: var(--weight-mono);
+    letter-spacing: var(--tracking-eyebrow);
+    text-transform: uppercase;
+  }
+  .look-walk-play:hover .look-walk-icon,
+  .look-walk-play:focus-visible .look-walk-icon {
+    scale: 1.06;
+  }
+  .look-walk-play:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: -3px;
+    border-radius: var(--space-3);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .look-walk-icon {
+      transition: none;
+    }
+  }
+</style>
+
+<script>
+  // Progressive enhancement: show the big play button over the poster, and hand over to the
+  // native controls once it's playing.
+  for (const fig of document.querySelectorAll<HTMLElement>('[data-walk]')) {
+    const video = fig.querySelector('video');
+    const play = fig.querySelector<HTMLButtonElement>('.look-walk-play');
+    if (!video || !play) continue;
+    const handOver = () => {
+      play.hidden = true;
+      video.controls = true;
+    };
+    video.controls = false;
+    play.hidden = false;
+    play.addEventListener('click', () => {
+      handOver();
+      video.play().catch(() => {});
+      video.focus();
+    });
+    video.addEventListener('play', handOver);
+  }
+</script>

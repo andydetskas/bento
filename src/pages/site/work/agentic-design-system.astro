@@ -8,6 +8,7 @@
 // screens). The with-and-without dashboards are live (LiveWithWithout.astro, Dec 2): the generated
 // pages themselves, with sample figures and week numbers in place of the real ones. The design team was two: Andy and the product designer he managed (§2.2). No dates.
 import CloserLook from '../../../components/site/CloserLook.astro';
+import Walkthrough from '../../../components/site/Walkthrough.astro';
 import LiveWithWithout from '../../../components/site/LiveWithWithout.astro';
 import site from '../../../content/site.json';
 import { SITE_BASE, CALL_PATH } from '../../../lib/site-sections';
@@ -29,7 +30,9 @@ const img = (name: string) => `/site/work/agentic-design-system/${name}.webp`;
   backHref={SITE_BASE}
   backLabel="Selected work"
 >
-  <p class="panel-lede">I made Capsule, SuppCo’s design system, AI-native, so designers, engineers, PMs and coding agents could all build on-system work from one source of truth.</p>
+  {/* Walkthrough (Andy's Cap recording, Dec 2): the option-caption contrast fix and the skills it led to. A date on the skill screenshot is blurred; voice normalized to -16 LUFS. The lede below is from the recording (Andy picked it, Dec 2). */}
+  <Walkthrough base="/site/work/agentic-design-system" duration="2:26" durationLong="2 minutes 26 seconds" title={work.title} panel="#1b1b1b" width={1318} height={720} />
+  <p class="panel-lede">I made Capsule, SuppCo’s design system, AI-native. When an agent got something wrong, I fixed it, then locked the fix up as a skill so it wouldn’t happen again. Those skills sat alongside the CSS, the token JSON and Figma as part of the system.</p>
   <dl class="look-facts">
     <div>
       <dt>My role</dt>
