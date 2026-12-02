@@ -352,6 +352,21 @@
     translate: 20px 0;
   }
 }
+/* With a mouse, a tile's art moves only while it's hovered or focused (Andy, Dec 2): it holds
+   where it stopped and picks up from there. Touch screens have no hover, so there it keeps
+   moving. The motion carries no information either way. */
+@media (hover: hover) {
+  .wt-banner-track,
+  .wt-pill-row {
+    animation-play-state: paused;
+  }
+  .wt:hover .wt-banner-track,
+  .wt:hover .wt-pill-row,
+  .wt:focus-within .wt-banner-track,
+  .wt:focus-within .wt-pill-row {
+    animation-play-state: running;
+  }
+}
 @media (prefers-reduced-motion: reduce) {
   .wt-banner-track,
   .wt-pill-row {
