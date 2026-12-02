@@ -15,7 +15,9 @@ import site from '../../content/site.json';
 
 /** The tall tiles (as tall as the hero); the rest are half height. Andy: Designing for Trust's
  *  Privacy Controls "looks very good" tall; StackScore "should definitely be" tall. */
-const TALL = new Set(['designing-for-trust', 'stackscore']);
+// Buying Club went tall on Dec 2 (Andy: "Make Buying Club tall"), so a seventh tile fits and the
+// two columns still end level: three tall tiles and four short ones.
+const TALL = new Set(['designing-for-trust', 'stackscore', 'buying-club']);
 // Andy's order lives in lib/work-order.ts, shared with the structured data and llms.txt.
 const ART = '/site/work/home';
 /** Each tile's art. `phone`: a whole phone (or modal), standing in the middle of the tile.
@@ -33,11 +35,13 @@ const tileArt: Record<string, { src: string; width: number; height: number; fit:
   'surfacing-value': { src: `${ART}/surfacing-value-modal.webp`, width: 506, height: 774, fit: 'phone', banners: 'Navigation', bannerAngle: 18, alt: 'Strava’s “New look, better Strava” welcome: the redesigned navigation bar over the home feed, and a Let’s go button' },
   // The repo's code and agent skills (Andy).
   'agentic-design-system': { src: `${ART}/agentic-design-system-code.webp`, width: 951, height: 634, fit: 'panel', bg: '#101929', alt: 'The Capsule design system repo: the tokens file and four agent skills that read it' },
-  // Lifted off its baked-in green, on the same light blue as StackScore, no pills (Andy).
-  'buying-club': { src: `${ART}/buying-club-cutout.webp`, width: 774, height: 484, fit: 'thumb', bg: '#EDFAFD' },
+  // Tall since Dec 2: one whole onboarding screen ("Members earn 30% back in Credits"), cut from the
+  // closer look's figure with its own rounded corners. No brand names on it. Same light blue as
+  // StackScore, no pills. The old 16:10 cutout (buying-club-cutout.webp) stays in the folder.
+  'buying-club': { src: `${ART}/buying-club-screen.webp`, width: 331, height: 720, fit: 'phone', bg: '#EDFAFD', alt: 'The Buying Club’s first onboarding screen: members earn 30% back in credits on every dollar spent' },
   // A whole phone: ChatGPT with SuppCo's vitamin D3 dose card (from the Case Studies slides, Dec 2),
-  // on the same light blue as the other SuppCo tiles. A draft: the seventh tile leaves the two
-  // columns uneven until Andy decides which tile goes tall.
+  // on the same light blue as the other SuppCo tiles. The seventh tile; Buying Club went tall to
+  // make room for it.
   'chatgpt-app': { src: `${ART}/chatgpt-app-phone.webp`, width: 347, height: 720, fit: 'phone', bg: '#EDFAFD', alt: 'A ChatGPT reply with a SuppCo card: vitamin D3 at 25 mcg, inside the suggested range' },
   // The battery-status card alone, with the phones' soft shadow, over a six-second loop from SRAM's
   // Rival AXS film (tunnel, drivetrain, road; Andy chose to host a short copy: 960×400, 2.4 MB).
