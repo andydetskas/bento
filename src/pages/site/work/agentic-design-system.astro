@@ -171,6 +171,18 @@ const img = (name: string) => `/site/work/agentic-design-system/${name}.webp`;
     </div>
   </section>
 
+  {/* Closing the page: the system on the web beside the app (Andy, Dec 2). */}
+  <figure class="look-fig look-pair" style="--pair-bg:#EDFAFD">
+    <div class="look-pair-stage">
+      <div class="look-pair-web">
+        <div class="look-pair-bar" aria-hidden="true"><i /><i /><i /></div>
+        <img src={img('web-product')} width="1600" height="906" alt="A SuppCo product page on the web: a left menu, the product’s TrustScore, servings and price, and an Add to stack button" loading="lazy" decoding="async" />
+      </div>
+      <img class="look-pair-phone" src={img('app-catalog')} width="280" height="607" alt="The SuppCo app’s catalog on a phone, with the same product card and TrustScore badge" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>One system on the web and in the app.</figcaption>
+  </figure>
+
   <aside class="look-cta" aria-label="Talk it through">
     <p>The decisions, the tradeoffs and the way the skills are written are best seen live.</p>
     <a class="btn" href={CALL_PATH} target="_blank" rel="noopener noreferrer">

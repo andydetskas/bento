@@ -138,6 +138,19 @@ const img = (name: string) => `/site/work/stackscore/${name}.webp`;
     </ul>
   </section>
 
+  {/* Closing the page: the same work on the web beside the phone (Andy, Dec 2). A quiet figure,
+      not a section of its own. The web screen is a crop of a browser capture, re-framed here. */}
+  <figure class="look-fig look-pair" style="--pair-bg:#EDFAFD">
+    <div class="look-pair-stage">
+      <div class="look-pair-web">
+        <div class="look-pair-bar" aria-hidden="true"><i /><i /><i /></div>
+        <img src={img('web-hub')} width="1600" height="906" alt="StackScore on the web: the Value tab in the hub, with a left menu, the tabs across the top, and products grouped by low and medium value" loading="lazy" decoding="async" />
+      </div>
+      <img class="look-pair-phone" src="/site/work/home/stackscore-phone.webp" width="332" height="720" alt="StackScore on a phone: the ring score and its four segments" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>StackScore on the web and on a phone.</figcaption>
+  </figure>
+
   <aside class="look-cta" aria-label="Talk it through">
     <p>Ask me what the tests showed and what I’d do differently.</p>
     <a class="btn" href={CALL_PATH} target="_blank" rel="noopener noreferrer">

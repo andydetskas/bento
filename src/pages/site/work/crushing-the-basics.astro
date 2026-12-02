@@ -159,6 +159,19 @@ const img = (name: string) => `/site/work/crushing-the-basics/${name}.webp`;
     </ul>
   </section>
 
+  {/* Closing the page: AXS on the web beside the app's battery card (Andy, Dec 2). The web screen
+      is the AXS site as it was; its date, serial number and account photo are masked. */}
+  <figure class="look-fig look-pair">
+    <div class="look-pair-stage">
+      <div class="look-pair-web">
+        <div class="look-pair-bar" aria-hidden="true"><i /><i /><i /></div>
+        <img src="/site/work/crushing-the-basics/web-component.webp" width="1600" height="906" alt="AXS on the web: a component’s page, with Battery Status, Voltage and Firmware Version in a table" loading="lazy" decoding="async" />
+      </div>
+      <img class="look-pair-card" src="/site/work/home/crushing-the-basics-card.webp" width="656" height="160" alt="The app’s battery card: XX1 Rear Derailleur, Battery good" loading="lazy" decoding="async" />
+    </div>
+    <figcaption>Battery status on AXS web, and the battery card in the app.</figcaption>
+  </figure>
+
   <aside class="look-cta" aria-label="Talk it through">
     <p>I can walk you through the research behind each call and how it reached the roadmap. It takes about 30 minutes.</p>
     <a class="btn" href={CALL_PATH} target="_blank" rel="noopener noreferrer">

@@ -1302,6 +1302,61 @@ a.chip:focus-visible {
   }
 }
 
+/* A case study's closing figure: the work on the web beside the phone, on the work's tint. The
+   web screen sits in a plain browser frame; the phone overlaps its lower right corner. */
+.look-pair-stage {
+  position: relative;
+  padding: clamp(20px, 6cqw, 64px) clamp(20px, 6cqw, 64px) 0;
+  overflow: hidden;
+  border-radius: var(--space-3);
+  background: var(--pair-bg, var(--color-page));
+  container-type: inline-size;
+}
+.look-pair-web {
+  width: 86%;
+  overflow: hidden;
+  border-radius: 1.4cqw 1.4cqw 0 0;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(20 20 30 / 0.08),
+    0 24px 48px -20px rgb(20 20 30 / 0.35);
+}
+.look-pair-bar {
+  display: flex;
+  align-items: center;
+  gap: 0.8cqw;
+  height: 3.2cqw;
+  padding: 0 1.4cqw;
+  background: #ececec;
+}
+.look-pair-bar i {
+  width: 1.1cqw;
+  height: 1.1cqw;
+  border-radius: 50%;
+  background: #c4c4c4;
+}
+.look-pair .look-pair-web img {
+  border-radius: 0;
+}
+.look-pair .look-pair-phone {
+  position: absolute;
+  right: clamp(20px, 6cqw, 64px);
+  bottom: -6%;
+  width: 21%;
+  height: auto;
+  border-radius: 2.6cqw;
+  filter: drop-shadow(0 20px 30px rgb(20 20 30 / 0.3));
+}
+/* A single wide piece of app UI in the phone's place (the SRAM battery card). */
+.look-pair .look-pair-card {
+  position: absolute;
+  right: clamp(12px, 3.5cqw, 40px);
+  bottom: 9%;
+  width: 44%;
+  height: auto;
+  border-radius: 0;
+  filter: drop-shadow(0 20px 30px rgb(20 20 30 / 0.35));
+}
 /* A simple model drawn in the page itself (no internal artifacts): numbered steps on the
    work's tint, side by side where there's room. */
 .look-flow ol {
