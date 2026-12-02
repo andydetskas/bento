@@ -24,7 +24,7 @@ export const SITE_DESCRIPTION =
 
 export interface Section {
   /** Card id: element ids, CSS grid areas and the legacy #hash. */
-  id: 'portfolio' | 'leadership' | 'techniques' | 'about';
+  id: 'portfolio' | 'leadership' | 'techniques' | 'about' | 'shipped';
   slug: string;
   /** Page title while the section is open. */
   title: string;
@@ -36,6 +36,7 @@ export const sections: Section[] = [
   { id: 'leadership', slug: 'leadership', title: `How I lead · Andy Detskas`, description: site.leadership.lede },
   { id: 'techniques', slug: 'techniques', title: `Techniques · Andy Detskas`, description: site.techniques.lede },
   { id: 'about', slug: 'about', title: `About · Andy Detskas`, description: site.about.body },
+  { id: 'shipped', slug: 'recently-shipped', title: `Recently Shipped · Andy Detskas`, description: site.shipped.lede },
 ];
 
 export const sectionPath = (s: Section) => `${SITE_BASE}${s.slug}/`;

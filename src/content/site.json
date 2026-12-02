@@ -3,24 +3,6 @@
   "intro": {
     "headline": "Hands-on design leadership for products people have to trust.",
     "sub": "I build teams and AI-native design systems that keep quality high.",
-    "lately": [
-      {
-        "label": "This site",
-        "url": "https://github.com/andydetskas/bento"
-      },
-      {
-        "label": "Glyph lab",
-        "url": "https://links.andydetskas.com/lab/"
-      },
-      {
-        "label": "Display settings",
-        "url": "/site/techniques/display-settings/"
-      },
-      {
-        "label": "GPX Merge",
-        "url": "https://andydetskas.github.io/gpx-merge/"
-      }
-    ],
     "emailCta": "Email me",
     "cta": {
       "label": "Schedule a call",
@@ -415,20 +397,6 @@
         "image": "/site/techniques/vibeframing.webp"
       },
       {
-        "title": "Glyph lab",
-        "note": "Turning a brand system into a generative 3D background",
-        "url": "/site/techniques/glyph-lab/",
-        "icon": "spiral",
-        "image": "/site/techniques/glyph-lab.webp"
-      },
-      {
-        "title": "Display settings",
-        "note": "Accessibility settings without the overlay",
-        "url": "/site/techniques/display-settings/",
-        "icon": "eye",
-        "image": "/site/techniques/display-settings.webp"
-      },
-      {
         "title": "Haptic patterns",
         "note": "Quick ways and custom ways to design with haptics",
         "url": "/site/techniques/making-haptics-happen/",
@@ -438,6 +406,11 @@
     ],
     "eyebrow": "Techniques",
     "title": "Pixels and people."
+  },
+  "shipped": {
+    "eyebrow": "Lately",
+    "title": "Recently Shipped",
+    "lede": "Things I designed and built in code recently, on my own time."
   },
   "about": {
     "title": "Hi, I’m Andy.",

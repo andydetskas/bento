@@ -56,7 +56,7 @@ const { title, subtitle, builtWith, company, eyebrow = `${company} · A closer l
 const canFull = kind === 'article' && transition === 'box-portfolio';
 // The hero menu's current row: Selected work for case studies, Techniques for articles, none for
 // plain pages (the colophon, the 404).
-const menuCurrent = kind !== 'article' ? null : transition === 'box-techniques' ? 'techniques' : 'work';
+const menuCurrent = kind !== 'article' ? null : transition === 'box-techniques' ? 'techniques' : transition === 'box-shipped' ? 'shipped' : 'work';
 
 // Share image: public/site/og/<section>-<slug>.jpg, made by `npm run og:pages`; the default if none.
 const path = Astro.url.pathname;

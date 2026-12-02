@@ -3,9 +3,17 @@ title: "Glyph lab"
 subtitle: "Turning a brand system into a generative 3D background"
 builtWith: "Claude Code · Astro · Three.js · TypeScript"
 description: "How I turned my Taos icons and design tokens into a 3D background engine, and built a lab to tune it, where every setting I like becomes a theme the site ships."
-icon: "spiral"
-hero: "/site/techniques/glyph-lab.webp"
-order: 4
+image: "/site/shipped/glyph-lab.webp"
+device: "browser"
+tint: "lavender"
+order: 2
+why: "I wanted a background that was mine: my own icons and colors in 3D, not a stock video or shader. Tuning it by editing numbers in code was slow, so I built a lab with sliders. Every setup I like becomes a theme the site can ship."
+video: "/site/shipped/glyph-lab"
+links:
+  - label: "Open the lab"
+    url: "https://links.andydetskas.com/lab/"
+  - label: "The code on GitHub"
+    url: "https://github.com/andydetskas/bento"
 ---
 
 The background behind this site isn’t a video or a stock shader. It’s my own brand system, the Taos icons, colors and tokens, turned into 3D objects that a small engine arranges, lights and animates. I built a lab to tune it, and the presets it produces are the themes the site ships.

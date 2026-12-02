@@ -3,12 +3,21 @@ title: "Display settings"
 subtitle: "Accessibility settings without the overlay"
 builtWith: "Claude Code · Astro"
 description: "Why this site has a Display settings panel instead of an accessibility overlay: what each setting does, the WCAG criteria behind it, and what it deliberately leaves out."
-icon: "eye"
-hero: "/site/techniques/display-settings.webp"
-order: 5
+image: "/site/shipped/display-settings.webp"
+device: "phone"
+tint: "indigo"
+order: 3
+why: "Accessibility overlays promise a fix and often get in the way of the tools people already use. I wanted to offer the few settings that help, start from what your device already says, and leave the rest alone."
+video: "/site/shipped/display-settings"
+links:
+  - label: "Open Display settings"
+    url: "#"
+    settings: true
+  - label: "The code on GitHub"
+    url: "https://github.com/andydetskas/bento/blob/main/src/components/site/DisplaySettings.astro"
 ---
 
-Under my links on this site there’s a row called Display settings. It lets you change the theme, text size, typeface, spacing, contrast, link and focus highlighting, motion, and the animated background. Here’s why it looks the way it does, and what it deliberately doesn’t do.
+At the foot of my card on this site there’s a link called Display settings. It lets you change the theme, text size, typeface, spacing, contrast, link and focus highlighting, motion, and the animated background. Here’s why it looks the way it does, and what it deliberately doesn’t do.
 
 <figure>
   <img src="/site/techniques/display-settings/panel.webp" width="1600" height="1000" alt="The Display settings dialog open over the home page: four presets, then Theme, Text size, Typeface and Text spacing choices" loading="lazy" decoding="async" />

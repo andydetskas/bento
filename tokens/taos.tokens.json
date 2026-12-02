@@ -70,7 +70,8 @@
     "contact":   { "$value": "{taos.light.fire.600}" },
     "leadership": { "$value": "{taos.light.indigo.600}" },
     "techniques": { "$value": "{taos.light.lavender.600}" },
-    "about":     { "$value": "{taos.light.alpenglow.600}" }
+    "about":     { "$value": "{taos.light.alpenglow.600}" },
+    "shipped":   { "$value": "{taos.light.verde.600}" }
   },
   "font": {
     "$type": "fontFamily",

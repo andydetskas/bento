@@ -370,6 +370,98 @@
   outline-offset: 6px;
   border-radius: var(--space-2);
 }
+/* Recently Shipped art: the project's own screen, framed and cut off by the tile's foot, on a
+   tint, like the home's work tiles. A browser window for sites, a bare rounded screen for phones. */
+.ship-art {
+  position: relative;
+  aspect-ratio: 800 / 448;
+  container-type: size;
+  overflow: hidden;
+  border-radius: var(--space-3);
+  background: var(--tint, var(--color-page));
+}
+.ship-frame {
+  position: absolute;
+  left: 50%;
+  translate: -50% 0;
+  overflow: hidden;
+  background: #fff;
+  box-shadow:
+    0 0 0 1px rgb(20 20 30 / 0.08),
+    0 24px 48px -20px rgb(20 20 30 / 0.4);
+  transition: translate var(--motion-settle) var(--motion-ease-settle);
+}
+.ship-frame img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.ship-win {
+  top: 13cqh;
+  width: 80cqw;
+  border-radius: 2cqw 2cqw 0 0;
+}
+.ship-bar {
+  display: flex;
+  align-items: center;
+  gap: 1.1cqw;
+  height: 4.4cqw;
+  padding: 0 1.8cqw;
+  background: #ececec;
+}
+.ship-bar i {
+  width: 1.5cqw;
+  height: 1.5cqw;
+  border-radius: 50%;
+  background: #c4c4c4;
+}
+.ship-phone {
+  top: 9cqh;
+  width: 30cqw;
+  border-radius: 4cqw 4cqw 0 0;
+}
+@media (hover: hover) {
+  .tile:hover .ship-frame {
+    translate: -50% -2cqh;
+  }
+  .tile:hover .ship-frame img {
+    scale: none;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ship-frame {
+    transition: none;
+  }
+}
+/* A Recently Shipped page: the demo video, then the links out as buttons in a row. */
+.ship-demo video,
+.ship-demo img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: var(--space-3);
+  background: var(--color-page);
+}
+.ship-demo.is-phone video,
+.ship-demo.is-phone img {
+  width: min(100%, 320px);
+  margin-inline: auto;
+}
+.ship-links {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}
+/* "Open Settings" is a button, not a link: give it the link buttons' type and edge. */
+.ship-links button.btn {
+  border: 0;
+  font: inherit;
+  font-weight: var(--weight-medium);
+  cursor: pointer;
+}
 .tile .eyebrow {
   margin-top: var(--space-2);
 }

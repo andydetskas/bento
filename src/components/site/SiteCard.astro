@@ -10,6 +10,7 @@
 import links from '../../content/links.json';
 import site from '../../content/site.json';
 import CardHead from '../CardHead.astro';
+import DisplayOpen from './DisplayOpen.astro';
 import HeroMenu from './HeroMenu.astro';
 import { SITE_BASE, CALL_PATH } from '../../lib/site-sections';
 
@@ -17,7 +18,7 @@ interface Props {
   /** See CardHead: 'p' on pages with their own h1. */
   nameAs?: 'h1' | 'p';
   /** The menu row for this page (HeroMenu). */
-  current?: 'work' | 'techniques' | 'leadership' | 'about' | null;
+  current?: 'work' | 'techniques' | 'leadership' | 'about' | 'shipped' | null;
   /** Inner pages (closer looks, section pages): on a phone the card folds to its masthead, with a
    *  menu button, so the page's own title is in the first screen (Andy, Nov 17). */
   fold?: boolean;
@@ -48,6 +49,7 @@ const email = intro.contact.find((c) => c.url.startsWith('mailto:'))!;
             <span class="sr-only">(opens in a new tab)</span>
           </a>
         </div>
+        <DisplayOpen />
       </div>
     </div>
 </section>

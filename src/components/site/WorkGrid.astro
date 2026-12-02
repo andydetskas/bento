@@ -1,4 +1,5 @@
 ---
+import { shipped } from '../../lib/shipped';
 // Selected work, as the home page's lead (Andy, Nov 16): big tiles in the right two columns, after
 // Lucas Luz (luzcas.com: the left column keeps the hero) and Jessica Gracia (jessicagracia.com:
 // masonry). Each tile links to its closer look. Styles in styles/home.css.
@@ -12,7 +13,8 @@ import { orderedWork } from '../../lib/work-order';
 import LogoTicker from './LogoTicker.astro';
 import site from '../../content/site.json';
 
-const lately = site.intro.lately.map((l) => ({ ...l, external: /^https?:/.test(l.url) }));
+// Lately: the Recently Shipped projects, each chip to its page (Andy, Dec 2).
+const lately = shipped.map((p) => ({ label: p.title, url: p.path, external: false }));
 
 /** The tall tiles (as tall as the hero); the rest are half height. Andy: Designing for Trust's
  *  Privacy Controls "looks very good" tall; StackScore "should definitely be" tall. */

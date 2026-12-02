@@ -29,6 +29,9 @@ export const legacyRedirects: Record<string, string> = {
   // Techniques retired on Framer (its own redirects, kept)
   'techniques/the-group-critique': 'techniques/the-design-dojo/',
   'techniques/the-designed-alliance': 'techniques/',
+  // Moved to Recently Shipped (Andy, Dec 2)
+  'techniques/glyph-lab': 'recently-shipped/glyph-lab/',
+  'techniques/display-settings': 'recently-shipped/display-settings/',
   // Pulled from this site (Andy, Nov 18)
   'techniques/one-record': 'techniques/',
   // Older posts, drafted on Framer Nov 7 (they 404 there now; old links land on Techniques instead)

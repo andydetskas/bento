@@ -1,0 +1,45 @@
+---
+// Display settings, a quiet line at the foot of the hero card (Andy, Dec 2):
+// a small eye and the words, under the calls to action. It left the menu because it isn't a place
+// to go. The hero stays put on desktop, so it stays in reach while the page scrolls. It opens the
+// dialog in DisplaySettings.astro, which wires every [data-display-open]. Needs JS, like the dialog.
+import Icon from '../Icon.astro';
+---
+
+<button type="button" class="display-open" data-display-open aria-haspopup="dialog" aria-controls="display-settings">
+  <Icon name="eye" />
+  <span>Display settings</span>
+</button>
+
+<style>
+  .display-open {
+    align-self: flex-start;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-2);
+    min-height: 44px;
+    margin: var(--space-2) 0 calc(-1 * var(--space-3));
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--color-text-secondary);
+    font-family: var(--font-mono);
+    font-size: calc(12px * var(--text-scale, 1));
+    font-weight: var(--weight-mono);
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    cursor: pointer;
+  }
+  .display-open :global(.icon) {
+    width: 18px;
+    height: 18px;
+  }
+  @media (hover: hover) {
+    .display-open:hover {
+      color: var(--color-text-primary);
+    }
+  }
+  :global(html:not(.js)) .display-open {
+    display: none;
+  }
+</style>

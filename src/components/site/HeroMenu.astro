@@ -2,8 +2,8 @@
 // The hero as the site's menu (Andy, Nov 16): Selected work, Techniques, Leadership and About are
 // rows in the hero card, and the right side is a stage. On the home a row swaps the work for that
 // section in place (SitePage's takeover, so each has its own URL and Back returns to the work)
-// while the hero holds still; on other pages the rows are plain links. Display settings is the
-// last row. Rows have no pills and no scene tint; hovering one fills its arrow (Andy, Nov 17).
+// while the hero holds still; on other pages the rows are plain links. Recently shipped is the
+// last row (Andy, Dec 2); Display settings moved to the foot of the hero card (DisplayOpen.astro). Rows have no pills and no scene tint; hovering one fills its arrow (Andy, Nov 17).
 // ("Lab" for Techniques was tried and parked: it would mean new URLs, /lab/ for /techniques/.)
 import { tokens } from '../../lib/tokens';
 import { SITE_BASE } from '../../lib/site-sections';
@@ -11,7 +11,7 @@ import { SITE_BASE } from '../../lib/site-sections';
 interface Props {
   /** The row for the page the visitor is on: work (the home and the case studies), a section, or
    *  none (the colophon, the 404). */
-  current?: 'work' | 'techniques' | 'leadership' | 'about' | null;
+  current?: 'work' | 'techniques' | 'leadership' | 'about' | 'shipped' | null;
 }
 const { current = 'work' } = Astro.props;
 const base = SITE_BASE;
@@ -21,6 +21,7 @@ const items = [
   { id: 'techniques', label: 'Techniques', href: `${base}techniques/`, accent: accent.techniques },
   { id: 'leadership', label: 'Leadership', href: `${base}leadership/`, accent: accent.leadership },
   { id: 'about', label: 'About', href: `${base}about/`, accent: accent.about },
+  { id: 'shipped', label: 'Recently Shipped', href: `${base}recently-shipped/`, accent: accent.shipped },
 ];
 ---
 
@@ -43,20 +44,6 @@ const items = [
         </li>
       ))
     }
-    {/* Display settings: opens the dialog (DisplaySettings.astro), like the hero's own row. Needs JS. */}
-    <li class="mrow-settings-item">
-      <button type="button" class="mrow mrow-settings" data-display-open aria-haspopup="dialog" aria-controls="display-settings">
-        <span class="mrow-lead" aria-hidden="true"></span>
-        <span class="mrow-label">Display settings</span>
-        <span class="arrow" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round">
-            <path d="M4 7h10M18 7h2M4 17h4M12 17h8" />
-            <circle cx="16" cy="7" r="2" />
-            <circle cx="10" cy="17" r="2" />
-          </svg>
-        </span>
-      </button>
-    </li>
   </ul>
 </nav>
 

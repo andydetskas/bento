@@ -1,0 +1,97 @@
+---
+// A Recently Shipped project (/site/recently-shipped/<slug>/), in the closer-look shell (Andy,
+// Dec 2): a short why, a demo video, then visible links to try it or read the code. Glyph lab and
+// Display settings carry their full articles below that (they moved here from Techniques). The
+// pages are Markdown in src/content/shipped/ (lib/shipped.ts). No dates.
+import type { MarkdownInstance } from 'astro';
+import { existsSync } from 'node:fs';
+import { join } from 'node:path';
+import CloserLook from '../../../components/site/CloserLook.astro';
+import site from '../../../content/site.json';
+import { SITE_BASE, CALL_PATH, sectionById, sectionPath } from '../../../lib/site-sections';
+import type { ShippedMeta } from '../../../lib/shipped';
+import { tokens } from '../../../lib/tokens';
+
+export function getStaticPaths() {
+  const files = import.meta.glob<MarkdownInstance<ShippedMeta>>('../../../content/shipped/*.md', { eager: true });
+  return Object.entries(files).map(([path, article]) => ({
+    params: { slug: path.split('/').pop()!.replace(/\.md$/, '') },
+    props: { article },
+  }));
+}
+
+const { article } = Astro.props as { article: MarkdownInstance<ShippedMeta> };
+const { frontmatter: fm, Content } = article;
+const accent = (tokens.accent as Record<string, string>).shipped;
+const back = sectionPath(sectionById('shipped'));
+const hasStory = article.rawContent().trim().length > 0;
+const hasVideo = !!fm.video && existsSync(join(process.cwd(), 'public', `${fm.video}.mp4`));
+const isExternal = (url: string) => /^https?:/.test(url);
+// The video's own pixel size, so the page holds its space before it loads.
+const size = fm.device === 'phone' ? { w: 780, h: 1688 } : { w: 1600, h: 1000 };
+---
+
+<CloserLook
+  title={fm.title}
+  subtitle={fm.subtitle}
+  builtWith={fm.builtWith}
+  eyebrow="Recently Shipped"
+  transition="box-shipped"
+  pageTitle={`${fm.title} · Recently Shipped · Andy Detskas`}
+  description={fm.description}
+  accent={accent}
+  backHref={back}
+  backLabel="Recently Shipped"
+>
+  {/* The demo: silent, no autoplay, native controls. Until it's recorded, the still screen. */}
+  <figure class:list={['look-fig ship-demo', { 'is-phone': fm.device === 'phone' }]}>
+    {hasVideo ? (
+      <video controls muted playsinline preload="none" poster={`${fm.video}.jpg`} width={size.w} height={size.h} aria-label={`${fm.title}: a short demo, no sound`}>
+        <source src={`${fm.video}.mp4`} type="video/mp4" />
+      </video>
+    ) : (
+      <img src={fm.image} width={size.w} height={size.h} alt="" loading="eager" decoding="async" />
+    )}
+    {hasVideo && <figcaption>A short demo. No sound.</figcaption>}
+  </figure>
+
+  <section class="look-section" aria-labelledby="why">
+    <h2 id="why">Why I built it</h2>
+    <div class="look-text">
+      <p>{fm.why}</p>
+    </div>
+    <ul class="ship-links" role="list">
+      {fm.links.map((l) => (
+        <li>
+          {l.settings ? (
+            <button type="button" class="btn" data-display-open aria-haspopup="dialog" aria-controls="display-settings">{l.label}</button>
+          ) : (
+            <a class="btn" href={l.url} target={isExternal(l.url) ? '_blank' : undefined} rel={isExternal(l.url) ? 'noopener noreferrer' : undefined}>
+              {l.label}
+              {isExternal(l.url) && <span class="sr-only"> (opens in a new tab)</span>}
+            </a>
+          )}
+        </li>
+      ))}
+    </ul>
+  </section>
+
+  {hasStory && (
+    <section class="look-section" aria-labelledby="story">
+      <h2 id="story">How it works</h2>
+      <div class="look-text look-article">
+        <Content />
+      </div>
+    </section>
+  )}
+
+  <aside class="look-cta" aria-label="Talk it through">
+    <p>Want to talk through how I built this, or what I’d build with your team? Let’s find 30 minutes.</p>
+    <a class="btn" href={CALL_PATH} target="_blank" rel="noopener noreferrer">
+      {site.intro.cta.label}
+      <span class="sr-only">(opens in a new tab)</span>
+    </a>
+  </aside>
+
+  <p class="look-back"><a href={back}>← All recently shipped</a></p>
+</CloserLook>

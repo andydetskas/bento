@@ -184,7 +184,8 @@ export const tokens = {
     "contact": "#D74C07",
     "leadership": "#5897C8",
     "techniques": "#A99AFB",
-    "about": "#FAA446"
+    "about": "#FAA446",
+    "shipped": "#1B8D73"
   },
   "font": {
     "sans": [
