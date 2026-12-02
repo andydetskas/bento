@@ -23,7 +23,7 @@ const ART = '/site/work/home';
 /** Each tile's art. `phone`: a whole phone (or modal), standing in the middle of the tile.
  *  `panel`: a picture shown whole on its own background color. `thumb`: a 16:10 thumbnail lifted
  *  off its tile color. `card`: a single wide UI piece. `bg` replaces the tile's tint. */
-const tileArt: Record<string, { src: string; width: number; height: number; fit: 'phone' | 'panel' | 'thumb' | 'card'; alt?: string; bg?: string; screen?: boolean; banners?: string; bannerAngle?: number; pills?: boolean; video?: { src: string; poster: string } }> = {
+const tileArt: Record<string, { src: string; width: number; height: number; fit: 'phone' | 'panel' | 'thumb' | 'card' | 'peek'; alt?: string; bg?: string; screen?: boolean; banners?: string; bannerAngle?: number; pills?: boolean; video?: { src: string; poster: string } }> = {
   // The screen alone, with its own rounded corners and the phones' soft shadow; behind it,
   // Strava-orange banners, each a ticker of the Strava logo and PRIVACY SETTINGS (Andy).
   'designing-for-trust': { src: `${ART}/designing-for-trust-screen.webp`, width: 310, height: 671, fit: 'phone', screen: true, banners: 'Privacy settings', alt: 'Strava’s Privacy Controls screen on iPhone' },
@@ -37,12 +37,16 @@ const tileArt: Record<string, { src: string; width: number; height: number; fit:
   'agentic-design-system': { src: `${ART}/agentic-design-system-code.webp`, width: 951, height: 634, fit: 'panel', bg: '#101929', alt: 'The Capsule design system repo: the tokens file and four agent skills that read it' },
   // Tall since Dec 2: one whole onboarding screen ("Members earn 30% back in Credits"), cut from the
   // closer look's figure with its own rounded corners. No brand names on it. Same light blue as
-  // StackScore, no pills. The old 16:10 cutout (buying-club-cutout.webp) stays in the folder.
-  'buying-club': { src: `${ART}/buying-club-screen.webp`, width: 331, height: 720, fit: 'phone', bg: '#EDFAFD', alt: 'The Buying Club’s first onboarding screen: members earn 30% back in credits on every dollar spent' },
+  // StackScore, with the same nutrient pills behind (Andy, Dec 2). The old 16:10 cutout
+  // (buying-club-cutout.webp) stays in the folder.
+  'buying-club': { src: `${ART}/buying-club-screen.webp`, width: 331, height: 720, fit: 'phone', bg: '#EDFAFD', pills: true, alt: 'The Buying Club’s first onboarding screen: members earn 30% back in credits on every dollar spent' },
   // A whole phone: ChatGPT with SuppCo's vitamin D3 dose card (from the Case Studies slides, Dec 2),
   // on the same light blue as the other SuppCo tiles. The seventh tile; Buying Club went tall to
   // make room for it.
-  'chatgpt-app': { src: `${ART}/chatgpt-app-phone.webp`, width: 347, height: 720, fit: 'phone', bg: '#EDFAFD', alt: 'A ChatGPT reply with a SuppCo card: vitamin D3 at 25 mcg, inside the suggested range' },
+  // The card alone, close to full width so it reads, running off the bottom of the tile (Andy,
+  // Dec 2: "ok if you have to cut part of the screen off to enlarge"). The whole phone
+  // (chatgpt-app-phone.webp) stays in the folder.
+  'chatgpt-app': { src: `${ART}/chatgpt-app-card.webp`, width: 706, height: 450, fit: 'peek', bg: '#EDFAFD', alt: 'SuppCo’s card inside a ChatGPT reply: vitamin D3, 25 mcg, on a bar inside the suggested 25 to 100 mcg range' },
   // The battery-status card alone, with the phones' soft shadow, over a six-second loop from SRAM's
   // Rival AXS film (tunnel, drivetrain, road; Andy chose to host a short copy: 960×400, 2.4 MB).
   'crushing-the-basics': { src: `${ART}/crushing-the-basics-card.webp`, width: 656, height: 160, fit: 'card', video: { src: `${ART}/rival-axs-loop.mp4`, poster: `${ART}/rival-axs-poster.webp` } },

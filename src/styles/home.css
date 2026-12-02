@@ -225,6 +225,16 @@
   translate: -50% -50%;
   filter: drop-shadow(0 28px 36px rgb(20 20 30 / 0.28));
 }
+/* A UI piece shown large and cut off by the tile's bottom edge (the ChatGPT card): it starts under
+   the company chip and runs past the tile, so what's visible is big enough to read. */
+.wt-art .wt-alt--peek {
+  left: 50%;
+  top: calc(var(--space-4) + 28px + var(--space-3));
+  width: 88cqw;
+  height: auto;
+  translate: -50% 0;
+  filter: drop-shadow(0 28px 36px rgb(20 20 30 / 0.28));
+}
 /* A picture shown whole on its own background color (the code and skills panel). */
 .wt-art .wt-alt--panel {
   /* Clear of the company chip at the top; left-aligned like an editor. */
