@@ -26,6 +26,7 @@ import { SITE_BASE, SITE_DESCRIPTION, SITE_LIVE, SITE_ORIGIN, SITE_TITLE, absUrl
 import JsonLd from '../JsonLd.astro';
 import { PERSON_ID, breadcrumbs, graph, itemList, person, website } from '../../lib/schema';
 import { tokens } from '../../lib/tokens';
+import { sourceNote } from '../../lib/source-note';
 import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 
@@ -74,7 +75,7 @@ const pageNode = (() => {
 const schema = graph(person(), website(), pageNode, ...(current ? [breadcrumbs([{ name: current.title.replace(/ · Andy Detskas$/, '') }])] : []));
 ---
 
-<Base title={current?.title ?? SITE_TITLE} description={current?.description ?? SITE_DESCRIPTION} preset={defaultPreset} origin={SITE_ORIGIN} noindex={!SITE_LIVE}>
+<Base title={current?.title ?? SITE_TITLE} description={current?.description ?? SITE_DESCRIPTION} preset={defaultPreset} origin={SITE_ORIGIN} noindex={!SITE_LIVE} sourceNote={open ? undefined : sourceNote()}>
   <Fragment slot="head">
     {/* Before first paint: arriving from the bento or another site page? (see SiteHead) */}
     <SiteHead />

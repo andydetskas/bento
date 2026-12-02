@@ -26,6 +26,8 @@ interface Props {
   ogType?: 'website' | 'article';
   /** The origin for canonical and share URLs, when it isn't Astro's `site` (the main site's pages). */
   origin?: string;
+  /** An HTML comment for people who read the source (lib/source-note.ts); the site's home only. */
+  sourceNote?: string;
 }
 
 const { profile, links } = data;
@@ -36,7 +38,7 @@ const defaultImage: ShareImage = {
   alt: `${profile.name}, ${profile.role}. A link card for ${links.map((l) => l.label).join(', ')}, beside extruded 3D Taos icons.`,
 };
 
-const { title, description, preset, noindex = false, shareTitle = title, image = defaultImage, ogType = 'website', origin } = Astro.props;
+const { title, description, preset, noindex = false, shareTitle = title, image = defaultImage, ogType = 'website', origin, sourceNote } = Astro.props;
 
 const site = origin ? new URL(origin) : (Astro.site ?? new URL(Astro.url.origin));
 const canonical = new URL(Astro.url.pathname, site).href;
@@ -61,6 +63,7 @@ try {
 >
   <head>
     <meta charset="UTF-8" />
+    {sourceNote && <Fragment set:html={sourceNote} />}
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
